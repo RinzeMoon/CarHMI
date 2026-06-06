@@ -39,6 +39,7 @@ route_planning_test.html
 
 # ── Third-party deps ──
 assimp-master/
+components/
 
 # ── OS ──
 .DS_Store
