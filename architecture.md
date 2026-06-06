@@ -86,18 +86,28 @@ graph LR
 
 ```mermaid
 classDiagram
-    direction LR
-    AgentTool : +name()
-    AgentTool : +description()
-    AgentTool : +schema()
-    AgentTool : +execute()
+    class AgentTool {
+        +name()
+        +description()
+        +schema()
+        +execute()
+    }
 
-    AgentTool &lt;|-- TimeTool : get_current_time
-    AgentTool &lt;|-- WeatherTool : get_weather
-    AgentTool &lt;|-- MusicTool : play_music
-    AgentTool &lt;|-- ClimateTool : control_ac
-    AgentTool &lt;|-- NavTool : search_nav
+    class ToolRegistry {
+        +registerTool()
+        +findTool()
+        +toOpenAISchema()
+    }
 
+    class ToolExecutor {
+        +executeBlocking()
+    }
+
+    AgentTool <|-- TimeTool
+    AgentTool <|-- WeatherTool
+    AgentTool <|-- MusicTool
+    AgentTool <|-- ClimateTool
+    AgentTool <|-- NavTool
     ToolRegistry o-- AgentTool
     ToolExecutor --> ToolRegistry
 ```
@@ -106,21 +116,18 @@ classDiagram
 
 ```mermaid
 flowchart LR
-    I["油门/刹车\n档位 P/R/N/D"] --> P["物理计算 20Hz"]
-    P --> O["车速/转速\n续航/加速度"]
-    O -->|UDP JSON| DBus["DataBus"]
-
-    subgraph P
-        direction LR
-        F["驱动力-风阻-滚阻"] --> N["加速度"] --> V["速度累加"]
-    end
+    I["油门/刹车<br/>档位 P/R/N/D"] --> F["驱动力 = P/v<br/>- 风阻 - 滚阻"]
+    F --> A["加速度 = F/m"]
+    A --> V["速度累加<br/>v += a * dt"]
+    V --> O["输出<br/>车速/转速/续航"]
+    O -->|UDP JSON| DBus["DataBus :12345"]
 ```
 
 ## 目录结构
 
 ```mermaid
 graph LR
-    Root["CarHMI/"] --> Svc["Service/"] & QML["QML/"] & Net["NetworkManager/"] & Cmp["components/"] & Ast["3D/fonts"]
+    Root["CarHMI/"] --> Svc["Service/"] & QML["QML/"] & Net["NetworkManager/"] & Ast["3D/fonts"]
     Svc --> AC["AgentCore/"] & LS["LLMService/"] & TL["Tools/"] & DBus["DataBus/"] & etc["Music/Map/Weather/..."]
     QML --> Panels["AIPanel Dashboard\nMapPanel MusicPanel\nCar3DPanel VideoCall"]
 ```

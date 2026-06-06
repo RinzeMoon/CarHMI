@@ -53,6 +53,5 @@ CarHMI/
 │   └── ...
 ├── QML/                 # HMI 面板 (仪表盘、地图、音乐、AI对话、视频通话)
 ├── NetworkManager/      # HTTP 封装
-├── SimTool/             # (独立项目) 车辆物理模拟器
-└── components/          # 通用 QML 组件库
+└── SimTool/             # (独立项目) 车辆物理模拟器
 ```
